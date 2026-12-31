@@ -77,74 +77,6 @@
         @endif
     </div>
 
-    <div class="modal-backdrop" id="note-read-modal" role="presentation" hidden style="z-index: 100000;">
-        <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="note-read-title" style="width: min(560px, 96vw); max-height: 90vh; overflow: auto;">
-            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.35rem;">
-                <h2 class="modal-title" id="note-read-title" style="margin: 0;">Note</h2>
-                <button type="button" class="icon-btn" data-modal-close aria-label="Close note">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6 6 18M6 6l12 12"/></svg>
-                </button>
-            </div>
-            <small class="muted" id="note-read-date" style="display: block; margin-bottom: 0.75rem;"></small>
-
-            <div id="note-read-view">
-                <p id="note-read-body" style="white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; margin: 0 0 1rem;"></p>
-                <div class="actions">
-                    <button type="button" class="btn btn-primary btn-sm" id="note-read-edit" data-note-edit>Edit</button>
-                    <form method="POST" id="note-read-delete" data-confirm="Delete this note?" style="display: inline;">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit" class="btn btn-danger btn-sm">Delete</button>
-                    </form>
-                </div>
-            </div>
-
-            <form method="POST" id="note-read-form" class="stack" hidden>
-                @csrf
-                @method('PATCH')
-                <div class="field">
-                    <label for="note-read-edit-title">Title (optional)</label>
-                    <input id="note-read-edit-title" name="title" type="text">
-                </div>
-                <div class="field">
-                    <label for="note-read-edit-body">Note</label>
-                    <textarea id="note-read-edit-body" name="body" required style="min-height: 260px;"></textarea>
-                </div>
-                <div class="actions" style="justify-content: flex-end;">
-                    <button type="button" class="btn btn-ghost btn-sm" id="note-read-cancel" data-note-cancel>Cancel</button>
-                    <button type="submit" class="btn btn-primary btn-sm">Save note</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <div class="modal-backdrop" id="note-add-modal" role="presentation" hidden style="z-index: 100000;">
-        <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="note-add-title" style="width: min(560px, 96vw); max-height: 90vh; overflow: auto;">
-            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1rem;">
-                <h2 class="modal-title" id="note-add-title" style="margin: 0;">New note</h2>
-                <button type="button" class="icon-btn" data-modal-close aria-label="Close add note">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6 6 18M6 6l12 12"/></svg>
-                </button>
-            </div>
-            <form method="POST" action="{{ route('notes.store', $material) }}" class="stack">
-                @csrf
-                <div class="field">
-                    <label for="note-title">Title (optional)</label>
-                    <input id="note-title" name="title" type="text" value="{{ old('title') }}" placeholder="Note title">
-                </div>
-                <div class="field">
-                    <label for="note-body">Note</label>
-                    <textarea id="note-body" name="body" required placeholder="Write your note here" style="min-height: 260px;">{{ old('body') }}</textarea>
-                    @error('body') <small style="color: var(--luma-danger);">{{ $message }}</small> @enderror
-                </div>
-                <div class="actions" style="justify-content: flex-end;">
-                    <button type="button" class="btn btn-ghost btn-sm" data-modal-close>Cancel</button>
-                    <button type="submit" class="btn btn-primary btn-sm">Save note</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
     <style>
         .note-card { display: grid; gap: 0.35rem; align-content: start; text-align: left; width: auto; max-width: none; aspect-ratio: 1 / 1; overflow: auto; cursor: pointer; padding: 0.9rem; color: var(--luma-text); font: inherit; background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.16), transparent 60%), linear-gradient(135deg, rgba(92, 63, 44, 0.55), rgba(62, 44, 32, 0.62)); border-color: rgba(255, 255, 255, 0.18); }
         .note-card strong { display: block; color: #ffffff; font-weight: 700; }
@@ -247,3 +179,74 @@
     </script>
     @endpush
 @endsection
+
+@section('modals')
+    <div class="modal-backdrop" id="note-read-modal" role="presentation" hidden style="z-index: 100000;">
+            <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="note-read-title" style="width: min(560px, 96vw); max-height: 90vh; overflow: auto;">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.35rem;">
+                    <h2 class="modal-title" id="note-read-title" style="margin: 0;">Note</h2>
+                    <button type="button" class="icon-btn" data-modal-close aria-label="Close note">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                    </button>
+                </div>
+                <small class="muted" id="note-read-date" style="display: block; margin-bottom: 0.75rem;"></small>
+    
+                <div id="note-read-view">
+                    <p id="note-read-body" style="white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; margin: 0 0 1rem;"></p>
+                    <div class="actions">
+                        <button type="button" class="btn btn-primary btn-sm" id="note-read-edit" data-note-edit>Edit</button>
+                        <form method="POST" id="note-read-delete" data-confirm="Delete this note?" style="display: inline;">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                        </form>
+                    </div>
+                </div>
+    
+                <form method="POST" id="note-read-form" class="stack" hidden>
+                    @csrf
+                    @method('PATCH')
+                    <div class="field">
+                        <label for="note-read-edit-title">Title (optional)</label>
+                        <input id="note-read-edit-title" name="title" type="text">
+                    </div>
+                    <div class="field">
+                        <label for="note-read-edit-body">Note</label>
+                        <textarea id="note-read-edit-body" name="body" required style="min-height: 260px;"></textarea>
+                    </div>
+                    <div class="actions" style="justify-content: flex-end;">
+                        <button type="button" class="btn btn-ghost btn-sm" id="note-read-cancel" data-note-cancel>Cancel</button>
+                        <button type="submit" class="btn btn-primary btn-sm">Save note</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    
+        <div class="modal-backdrop" id="note-add-modal" role="presentation" hidden style="z-index: 100000;">
+            <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="note-add-title" style="width: min(560px, 96vw); max-height: 90vh; overflow: auto;">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1rem;">
+                    <h2 class="modal-title" id="note-add-title" style="margin: 0;">New note</h2>
+                    <button type="button" class="icon-btn" data-modal-close aria-label="Close add note">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                    </button>
+                </div>
+                <form method="POST" action="{{ route('notes.store', $material) }}" class="stack">
+                    @csrf
+                    <div class="field">
+                        <label for="note-title">Title (optional)</label>
+                        <input id="note-title" name="title" type="text" value="{{ old('title') }}" placeholder="Note title">
+                    </div>
+                    <div class="field">
+                        <label for="note-body">Note</label>
+                        <textarea id="note-body" name="body" required placeholder="Write your note here" style="min-height: 260px;">{{ old('body') }}</textarea>
+                        @error('body') <small style="color: var(--luma-danger);">{{ $message }}</small> @enderror
+                    </div>
+                    <div class="actions" style="justify-content: flex-end;">
+                        <button type="button" class="btn btn-ghost btn-sm" data-modal-close>Cancel</button>
+                        <button type="submit" class="btn btn-primary btn-sm">Save note</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+@endsection
+

@@ -226,6 +226,8 @@
         </div>
     </div>
 
+    @yield('modals')
+
     <script>
         (function () {
             var root = document.documentElement;
