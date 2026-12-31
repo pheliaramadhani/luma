@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\Storage;
 
-#[Fillable(['name', 'code', 'description', 'credits', 'semester'])]
+#[Fillable(['name', 'code', 'description', 'credits', 'semester', 'color'])]
 class Subject extends Model
 {
     use HasFactory;

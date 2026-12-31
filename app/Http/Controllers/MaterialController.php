@@ -125,6 +125,27 @@ class MaterialController extends Controller
             ->with('status', 'Material deleted successfully.');
     }
 
+    public function show(Material $material): View
+    {
+        Gate::authorize('view', $material);
+
+        $material->load('subject', 'notes.user');
+
+        return view('materials.show', [
+            'material' => $material,
+            'notes' => $material->notes,
+        ]);
+    }
+
+    public function view(Material $material): StreamedResponse
+    {
+        Gate::authorize('view', $material);
+
+        abort_unless(Storage::disk('local')->exists($material->file_path), 404);
+
+        return Storage::disk('local')->response($material->file_path, $material->original_name, [], 'inline');
+    }
+
     /**
      * Save berkas ke disk privat dengan nama acak agar tidak dapat ditebak.
      */

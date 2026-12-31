@@ -28,8 +28,8 @@ class LibraryPagesTest extends TestCase
         $this->actingAs($user)
             ->get(route('materials.index'))
             ->assertOk()
-            ->assertSee('Modul SQL')
-            ->assertSee('Slide TCP')
+            ->assertSee('Basis Data')
+            ->assertSee('Jaringan')
             ->assertDontSee('Materi Orang Lain');
 
         $this->actingAs($user)

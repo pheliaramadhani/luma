@@ -100,15 +100,42 @@ class SubjectController extends Controller
         ]);
     }
 
-    public function update(SubjectRequest $request, Subject $subject): RedirectResponse
+    public function update(SubjectRequest $request, Subject $subject): RedirectResponse|\Illuminate\Http\JsonResponse
     {
         Gate::authorize('update', $subject);
 
         $subject->update($request->validated());
 
+        if ($request->expectsJson()) {
+            return response()->json([
+                'status' => 'Subject updated successfully.',
+                'subject' => [
+                    'id' => $subject->id,
+                    'name' => $subject->name,
+                    'code' => $subject->code,
+                    'color' => $subject->color,
+                ],
+            ]);
+        }
+
         return redirect()
             ->route('subjects.show', $subject)
             ->with('status', 'Subject updated successfully.');
+    }
+
+    public function updateColor(Request $request, Subject $subject): RedirectResponse
+    {
+        Gate::authorize('update', $subject);
+
+        $validated = $request->validate([
+            'color' => ['required', 'string', 'regex:/^#[0-9A-Fa-f]{6}$/'],
+        ]);
+
+        $subject->update(['color' => $validated['color']]);
+
+        return redirect()
+            ->back()
+            ->with('status', 'Subject color updated successfully.');
     }
 
     public function destroy(Subject $subject): RedirectResponse

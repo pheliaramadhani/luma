@@ -748,6 +748,7 @@
     .modal-backdrop {
         position: fixed; inset: 0; z-index: var(--luma-z-modal);
         display: none; place-items: center; padding: 1.25rem;
+        overflow: auto;
         background: radial-gradient(circle at 50% 35%, rgba(64, 56, 47, 0.22), rgba(28, 20, 14, 0.5));
         backdrop-filter: var(--lg-blur);
         -webkit-backdrop-filter: var(--lg-blur);
@@ -1197,6 +1198,41 @@
         .landing-section { opacity: 1 !important; transform: none !important; }
     }
 
+    /* ---------- Square cards on materials page ---------- */
+    .subject-card.auth-card,
+    .material-card.auth-card {
+        aspect-ratio: 1 / 1;
+        align-content: center;
+    }
+    .material-card.auth-card { overflow: hidden; }
+
+    /* ---------- Card readability ---------- */
+    .card, .glass, .topic-item, .subject-card, .material-card, .auth-card, .stat, .empty, .filters {
+        background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.16), transparent 60%), linear-gradient(135deg, rgba(255, 240, 226, 0.18) 0%, rgba(255, 240, 226, 0.08) 45%, rgba(255, 240, 226, 0.035) 100%), rgba(62, 44, 32, 0.52);
+        border-color: rgba(255, 226, 206, 0.34);
+        color: var(--luma-text);
+    }
+
+    /* ---------- Functional layout helpers ---------- */
+    .menu-panel { overflow: visible; }
+    .menu-panel.auth-card { width: auto; max-width: min(360px, calc(100vw - 2rem)); }
+    .sidebar-toggle { display: none; }
+    @media (min-width: 861px) { .sidebar-toggle { display: inline-grid; } }
+    .app-frame.sidebar-collapsed { grid-template-columns: minmax(0, 1fr); }
+    .app-frame.sidebar-collapsed .sidebar { display: none; }
+    .bottom-nav { display: none; }
+    @media (max-width: 860px) {
+        .bottom-nav {
+            display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--luma-z-header);
+            gap: 0.25rem; padding: 0.45rem; justify-content: space-around; align-items: center;
+            background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.14), transparent 60%), linear-gradient(135deg, rgba(255, 240, 226, 0.12), rgba(255, 240, 226, 0.04)), rgba(46, 32, 22, 0.72);
+            border-top: 1px solid var(--luma-border-strong); backdrop-filter: var(--lg-blur); -webkit-backdrop-filter: var(--lg-blur);
+        }
+        .bottom-nav a { display: grid; place-items: center; gap: 0.15rem; color: var(--luma-muted); font-size: 0.68rem; font-weight: 600; padding: 0.35rem 0.45rem; border-radius: 12px; text-decoration: none; min-width: 56px; }
+        .bottom-nav a.is-active { color: var(--luma-text); background: var(--luma-accent-soft); border: 1px solid rgba(201, 149, 157, 0.35); }
+        .bottom-nav svg { width: 18px; height: 18px; }
+        .page { padding-bottom: 5rem; }
+    }
 </style>
 <script>
 (function () {

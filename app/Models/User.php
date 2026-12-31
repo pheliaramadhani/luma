@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'email', 'password'])]
+#[Fillable(['name', 'email', 'password', 'avatar_path', 'theme', 'week_starts_on', 'time_format'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -33,12 +33,20 @@ class User extends Authenticatable
             'role' => Role::class,
             'status' => AccountStatus::class,
             'last_login_at' => 'datetime',
+            'theme' => 'string',
+            'week_starts_on' => 'string',
+            'time_format' => 'string',
         ];
     }
 
     public function subjects(): HasMany
     {
         return $this->hasMany(Subject::class);
+    }
+
+    public function avatarUrl(): ?string
+    {
+        return $this->avatar_path ? asset('storage/'.$this->avatar_path) : null;
     }
 
     public function isAdmin(): bool

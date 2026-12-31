@@ -51,6 +51,7 @@ class SubjectRequest extends FormRequest
             'description' => ['nullable', 'string', 'max:2000'],
             'credits' => ['nullable', 'integer', 'min:1', 'max:12'],
             'semester' => ['nullable', 'string', 'max:30'],
+            'color' => ['nullable', 'string', 'regex:/^#[0-9A-Fa-f]{6}$/'],
         ];
     }
 }

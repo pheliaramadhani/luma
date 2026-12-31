@@ -3,6 +3,11 @@
 @section('title', $subject->name)
 
 @section('content')
+    <div style="margin-bottom: 0.75rem; display: flex; justify-content: flex-start;">
+        <a class="icon-btn" href="{{ route('subjects.index') }}" aria-label="Back" title="Back" style="text-decoration: none;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 18l-6-6 6-6"/></svg>
+        </a>
+    </div>
     <div class="page-head">
         <div>
             <h1>{{ $subject->name }}</h1>
@@ -19,8 +24,10 @@
             </div>
         </div>
         <div class="actions">
-            <a class="btn btn-ghost" href="{{ route('subjects.index') }}">Back</a>
             <a class="btn btn-primary" href="{{ route('subjects.edit', $subject) }}">Edit</a>
+            <button type="button" class="btn btn-ghost btn-sm tab-btn" data-tab="topics">Learning topics</button>
+            <button type="button" class="btn btn-ghost btn-sm tab-btn" data-tab="assignments">Assignments</button>
+            <button type="button" class="btn btn-ghost btn-sm tab-btn" data-tab="materials">Materials</button>
         </div>
     </div>
 
@@ -43,6 +50,7 @@
         </div>
     </div>
 
+    <div class="section-panel" data-section="topics">
     <div class="grid subject-layout">
         <div class="card">
             <h2>Learning topics</h2>
@@ -158,6 +166,8 @@
         </div>
     </div>
 
+    </div>
+    <div class="section-panel" data-section="assignments">
     <div class="page-head" style="margin-top: 2rem; margin-bottom: 0.85rem;">
         <div>
             <h2 style="margin: 0;">Assignments</h2>
@@ -299,14 +309,18 @@
         </div>
     </div>
 
-    <div class="page-head" style="margin-top: 2rem; margin-bottom: 0.85rem;">
-        <div>
-            <h2 style="margin: 0;">Materials</h2>
+    </div>
+    <div class="section-panel" data-section="materials">
+    <div class="card auth-card" style="margin-top: 2rem; margin-bottom: 0.85rem; width: auto; max-width: none;">
+        <div class="page-head" style="margin: 0;">
+            <div>
+                <h2 style="margin: 0;">Materials</h2>
             <p class="muted" style="font-size: 0.85rem; margin: 0.25rem 0 0;">
                 Material files are stored privately and can only be downloaded by the account owner.
                 Maximum 20 MB per file (PDF, Office documents, text, images).
             </p>
         </div>
+    </div>
     </div>
 
     <div class="grid subject-layout">
@@ -318,9 +332,9 @@
                     No materials yet. Upload the first file in the form beside it.
                 </div>
             @else
-                <div class="topic-list" style="margin-top: 0.75rem;">
+                <div class="grid grid-3" style="margin-top: 0.75rem;">
                     @foreach ($materials as $material)
-                        <div class="topic-item">
+                        <div class="topic-item auth-card" style="width: auto; max-width: none;">
                             <div class="topic-item-head">
                                 <div>
                                     <strong>{{ $material->title }}</strong>
@@ -332,6 +346,7 @@
                                 </div>
 
                                 <div class="actions">
+                                    <a class="btn btn-ghost btn-sm" href="{{ route('materials.show', $material) }}">View</a>
                                     <a class="btn btn-primary btn-sm" href="{{ route('materials.download', $material) }}">Download</a>
                                 </div>
                             </div>
@@ -416,4 +431,30 @@
             </form>
         </div>
     </div>
+    </div>
+
+@push('scripts')
+<script>
+(function(){
+  var panels = document.querySelectorAll('.section-panel');
+  var buttons = document.querySelectorAll('.tab-btn');
+  function show(tab){
+    panels.forEach(function(p){ p.classList.toggle('is-active', p.dataset.section === tab); });
+    buttons.forEach(function(b){ b.classList.toggle('is-active', b.dataset.tab === tab); });
+    try { localStorage.setItem('luma-subject-tab', tab); } catch(e){}
+  }
+  var initial = 'topics';
+  try { var saved = localStorage.getItem('luma-subject-tab'); if (saved) initial = saved; } catch(e){}
+  if (location.hash) { var h = location.hash.replace('#',''); if (h) initial = h; }
+  show(initial);
+  buttons.forEach(function(b){ b.addEventListener('click', function(){ show(b.dataset.tab); }); });
+})();
+</script>
+@endpush
+
+<style>
+.section-panel { display: none; }
+.section-panel.is-active { display: block; }
+.tab-btn.is-active { background: var(--luma-accent-soft); border-color: var(--luma-accent); color: var(--luma-text); }
+</style>
 @endsection

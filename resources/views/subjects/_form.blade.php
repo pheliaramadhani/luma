@@ -27,6 +27,12 @@
 </div>
 
 <div class="field">
+    <label for="color">Folder color (optional)</label>
+    <input id="color" name="color" type="color" value="{{ old('color', $subject->color ?? '#c9959d') }}">
+    @error('color') <small style="color: var(--luma-danger);">{{ $message }}</small> @enderror
+</div>
+
+<div class="field">
     <label for="description">Description (optional)</label>
     <textarea id="description" name="description" placeholder="Short notes about this subject">{{ old('description', $subject->description ?? '') }}</textarea>
     @error('description') <small style="color: var(--luma-danger);">{{ $message }}</small> @enderror

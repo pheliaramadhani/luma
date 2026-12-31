@@ -3,12 +3,16 @@
 @section('title', 'Edit Subject')
 
 @section('content')
+    <div style="margin-bottom: 0.75rem; display: flex; justify-content: flex-start;">
+        <a class="icon-btn" href="{{ route('subjects.show', $subject) }}" aria-label="Back" title="Back" style="text-decoration: none;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 18l-6-6 6-6"/></svg>
+        </a>
+    </div>
     <div class="page-head">
         <div>
             <h1>Edit Subject</h1>
             <p class="muted">{{ $subject->name }}</p>
         </div>
-        <a class="btn btn-ghost" href="{{ route('subjects.show', $subject) }}">Back</a>
     </div>
 
     <div class="card" style="max-width: 640px;">

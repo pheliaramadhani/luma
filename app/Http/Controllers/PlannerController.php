@@ -24,8 +24,10 @@ class PlannerController extends Controller
         $user = $request->user();
         $month = $this->resolveMonth($request->query('month'));
 
-        $gridStart = $month->copy()->startOfMonth()->startOfWeek(Carbon::MONDAY);
-        $gridEnd = $month->copy()->endOfMonth()->endOfWeek(Carbon::SUNDAY);
+        $weekStartDay = $user->week_starts_on === 'sunday' ? Carbon::SUNDAY : Carbon::MONDAY;
+        $weekEndDay = $weekStartDay === Carbon::SUNDAY ? Carbon::SATURDAY : Carbon::SUNDAY;
+        $gridStart = $month->copy()->startOfMonth()->startOfWeek($weekStartDay);
+        $gridEnd = $month->copy()->endOfMonth()->endOfWeek($weekEndDay);
 
         $plans = StudyPlan::query()
             ->whereHas('subject', fn ($query) => $query->where('user_id', $user->id))
