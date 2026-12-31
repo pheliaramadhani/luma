@@ -385,27 +385,6 @@
         })();
     </script>
     <script>
-        (function () {
-            var page = document.querySelector("main.page");
-            if (page) {
-                window.addEventListener("scroll", function () {
-                    var p = Math.min(window.scrollY / 900, 1);
-                    page.style.transformOrigin = "top center";
-                    page.style.transition = "transform 0.1s linear";
-                    page.style.transform = "scale(" + (1 - p * 0.05) + ")";
-                });
-            }
-            var cards = document.querySelectorAll(".card, .stat, .feature-card, .hero-card, .subject-card");
-            cards.forEach(function (card) {
-                card.addEventListener("mousemove", function (e) {
-                    var r = card.getBoundingClientRect();
-                    var x = (e.clientX - r.left) / r.width - 0.5;
-                    var y = (e.clientY - r.top) / r.height - 0.5;
-                    card.style.transform = "perspective(900px) rotateY(" + (x * 8) + "deg) rotateX(" + (-y * 8) + "deg) scale(1.03)";
-                });
-                card.addEventListener("mouseleave", function () { card.style.transform = ""; });
-            });
-        })();
     </script>
 @if(auth()->check())
     @include('partials.profile-modal')

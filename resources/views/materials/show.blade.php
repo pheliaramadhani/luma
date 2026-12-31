@@ -77,8 +77,8 @@
         @endif
     </div>
 
-    <div class="modal-backdrop" id="note-read-modal" role="presentation" hidden>
-        <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="note-read-title" style="width: min(1100px, 96vw); max-height: 95vh; overflow: auto;">
+    <div class="modal-backdrop" id="note-read-modal" role="presentation" hidden style="z-index: 100000;">
+        <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="note-read-title" style="width: min(640px, 96vw); max-height: 90vh; overflow: auto;">
             <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.35rem;">
                 <h2 class="modal-title" id="note-read-title" style="margin: 0;">Note</h2>
                 <button type="button" class="icon-btn" data-modal-close aria-label="Close note">
@@ -90,7 +90,7 @@
             <div id="note-read-view">
                 <p id="note-read-body" style="white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; margin: 0 0 1rem;"></p>
                 <div class="actions">
-                    <button type="button" class="btn btn-primary btn-sm" id="note-read-edit">Edit</button>
+                    <button type="button" class="btn btn-primary btn-sm" id="note-read-edit" data-note-edit>Edit</button>
                     <form method="POST" id="note-read-delete" data-confirm="Delete this note?" style="display: inline;">
                         @csrf
                         @method('DELETE')
@@ -111,15 +111,15 @@
                     <textarea id="note-read-edit-body" name="body" required style="min-height: 260px;"></textarea>
                 </div>
                 <div class="actions" style="justify-content: flex-end;">
-                    <button type="button" class="btn btn-ghost btn-sm" id="note-read-cancel">Cancel</button>
+                    <button type="button" class="btn btn-ghost btn-sm" id="note-read-cancel" data-note-cancel>Cancel</button>
                     <button type="submit" class="btn btn-primary btn-sm">Save note</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <div class="modal-backdrop" id="note-add-modal" role="presentation" hidden>
-        <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="note-add-title" style="width: min(1100px, 96vw); max-height: 95vh; overflow: auto;">
+    <div class="modal-backdrop" id="note-add-modal" role="presentation" hidden style="z-index: 100000;">
+        <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="note-add-title" style="width: min(640px, 96vw); max-height: 90vh; overflow: auto;">
             <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1rem;">
                 <h2 class="modal-title" id="note-add-title" style="margin: 0;">New note</h2>
                 <button type="button" class="icon-btn" data-modal-close aria-label="Close add note">
@@ -164,14 +164,15 @@
         var readDelete = document.getElementById('note-read-delete');
         var editTitle = document.getElementById('note-read-edit-title');
         var editBody = document.getElementById('note-read-edit-body');
-        var currentNote = null;
 
         function openModal(modal) {
+            if (!modal) return;
             modal.hidden = false;
             modal.classList.add('is-open');
             document.body.classList.add('modal-open');
         }
         function closeModal(modal) {
+            if (!modal) return;
             modal.classList.remove('is-open');
             modal.hidden = true;
             if (!document.querySelector('.modal-backdrop.is-open')) {
@@ -179,49 +180,67 @@
             }
         }
         function showView() {
-            readView.hidden = false;
-            readForm.hidden = true;
+            if (readView) readView.hidden = false;
+            if (readForm) readForm.hidden = true;
+        }
+        function showEdit() {
+            if (readView) readView.hidden = true;
+            if (readForm) readForm.hidden = false;
+            if (editBody) editBody.focus();
         }
 
         document.addEventListener('click', function (e) {
             var noteBtn = e.target.closest('[data-note-open]');
             if (noteBtn) {
-                currentNote = noteBtn;
+                e.preventDefault();
                 readTitle.textContent = noteBtn.getAttribute('data-note-title') || 'Note';
                 readDate.textContent = noteBtn.getAttribute('data-note-date') || '';
                 readBody.textContent = noteBtn.getAttribute('data-note-body') || '';
                 editTitle.value = noteBtn.getAttribute('data-note-title') || '';
                 editBody.value = noteBtn.getAttribute('data-note-body') || '';
-                readForm.action = noteBtn.getAttribute('data-note-update');
-                readDelete.action = noteBtn.getAttribute('data-note-destroy');
+                readForm.action = noteBtn.getAttribute('data-note-update') || '';
+                readDelete.action = noteBtn.getAttribute('data-note-destroy') || '';
                 showView();
                 openModal(readModal);
                 return;
             }
             if (e.target.closest('[data-note-add]')) {
+                e.preventDefault();
                 openModal(addModal);
-                window.setTimeout(function () { var t = document.getElementById('note-title'); if (t) { t.focus(); } }, 30);
+                window.setTimeout(function () {
+                    var t = document.getElementById('note-title');
+                    if (t) t.focus();
+                }, 30);
+                return;
+            }
+            if (e.target.closest('[data-note-cancel]')) {
+                e.preventDefault();
+                showView();
+                return;
+            }
+            if (e.target.closest('[data-note-edit]')) {
+                e.preventDefault();
+                showEdit();
                 return;
             }
         });
 
-        document.getElementById('note-read-edit').addEventListener('click', function () {
-            readView.hidden = true;
-            readForm.hidden = false;
-            editBody.focus();
-        });
-        document.getElementById('note-read-cancel').addEventListener('click', showView);
-
-        [readModal, addModal].forEach(function (modal) {
-            modal.addEventListener('click', function (e) {
-                if (e.target === modal) { closeModal(modal); }
-                if (e.target.closest('[data-modal-close]')) { closeModal(modal); }
+        if (readModal) {
+            readModal.addEventListener('click', function (e) {
+                if (e.target === readModal) closeModal(readModal);
+                if (e.target.closest('[data-modal-close]')) closeModal(readModal);
             });
-        });
+        }
+        if (addModal) {
+            addModal.addEventListener('click', function (e) {
+                if (e.target === addModal) closeModal(addModal);
+                if (e.target.closest('[data-modal-close]')) closeModal(addModal);
+            });
+        }
         document.addEventListener('keydown', function (e) {
             if (e.key === 'Escape') {
-                if (!readModal.hidden) { closeModal(readModal); }
-                if (!addModal.hidden) { closeModal(addModal); }
+                if (readModal && !readModal.hidden) closeModal(readModal);
+                if (addModal && !addModal.hidden) closeModal(addModal);
             }
         });
     })();
