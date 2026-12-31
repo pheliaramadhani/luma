@@ -153,7 +153,7 @@
 
     /* ---------- App shell ---------- */
     .app-shell { min-height: 100vh; padding: 1rem; display: flex; justify-content: center; }
-    .app-frame { width: min(1320px, 100%); display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 1rem; align-items: start; perspective: 1600px; }
+    .app-frame { width: min(1320px, 100%); display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 1rem; align-items: start; }
     .app-main { min-width: 0; display: grid; gap: 1rem; }
     .sidebar { position: sticky; top: 1rem; padding: 1.25rem 0.9rem; display: grid; gap: 1.25rem; max-height: calc(100vh - 2rem); overflow: visible; will-change: transform; transform: translateZ(0); backface-visibility: hidden; isolation: isolate; }
     .brand { display: inline-flex; align-items: baseline; gap: 0.15rem; font-family: var(--luma-font-display); font-weight: 500; letter-spacing: 0.22em; font-size: 1.15rem; color: var(--luma-text); padding: 0 0.5rem; }
