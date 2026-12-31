@@ -223,28 +223,6 @@
                 </main>
             </div>
 
-            <nav class="bottom-nav" aria-label="Mobile navigation">
-                <a href="{{ route('dashboard') }}" class="{{ str_starts_with($current, 'dashboard') ? 'is-active' : '' }}">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="20" height="20"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
-                    <span>Home</span>
-                </a>
-                <a href="{{ route('subjects.index') }}" class="{{ str_starts_with($current, 'subjects') ? 'is-active' : '' }}">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="20" height="20"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/></svg>
-                    <span>Subjects</span>
-                </a>
-                <a href="{{ route('materials.index') }}" class="{{ str_starts_with($current, 'materials') ? 'is-active' : '' }}">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="20" height="20"><path d="M7 3h7l5 5v13H7z"/></svg>
-                    <span>Materials</span>
-                </a>
-                <a href="{{ route('planner.index') }}" class="{{ str_starts_with($current, 'planner') ? 'is-active' : '' }}">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="20" height="20"><rect x="3.5" y="5" width="17" height="15" rx="3"/></svg>
-                    <span>Planner</span>
-                </a>
-                <a href="{{ route('profile.edit') }}" data-open-modal="profile" class="{{ str_starts_with($current, 'profile') ? 'is-active' : '' }}">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="20" height="20"><circle cx="12" cy="8" r="3.4"/></svg>
-                    <span>Profile</span>
-                </a>
-            </nav>
         </div>
     </div>
 
