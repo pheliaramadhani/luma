@@ -79,7 +79,7 @@
 
     <style>
         .note-card { display: grid; gap: 0.35rem; align-content: start; text-align: left; width: auto; max-width: none; aspect-ratio: 1 / 1; overflow: auto; cursor: pointer; padding: 0.9rem; color: var(--luma-text); font: inherit; background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.16), transparent 60%), linear-gradient(135deg, rgba(92, 63, 44, 0.55), rgba(62, 44, 32, 0.62)); border-color: rgba(255, 255, 255, 0.18); }
-        .note-card strong { display: block; color: #ffffff; font-weight: 700; }
+        .note-card strong { display: block; color: #ffffff; font-weight: 700; font-size: 1.1rem; line-height: 1.25; }
         .note-add-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 110px; padding: 0.5rem 0.85rem; border-radius: 10px; background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.16), transparent 60%), linear-gradient(135deg, rgba(62, 44, 32, 0.88), rgba(92, 63, 44, 0.78)); border: 1px solid rgba(255, 255, 255, 0.18); backdrop-filter: blur(14px); color: #ffffff; font-weight: 700; }
     </style>
 
