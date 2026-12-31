@@ -184,7 +184,7 @@
     <div class="modal-backdrop" id="note-read-modal" role="presentation" hidden style="z-index: 100000;">
             <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="note-read-title" style="width: min(560px, 96vw); max-height: 90vh; overflow: auto;">
                 <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.35rem;">
-                    <h2 class="modal-title" id="note-read-title" style="margin: 0;">Note</h2>
+                    <h2 class="modal-title" id="note-read-title" style="margin: 0; font-size: 1.6rem; font-weight: 700;">Note</h2>
                     <button type="button" class="icon-btn" data-modal-close aria-label="Close note">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6 6 18M6 6l12 12"/></svg>
                     </button>
